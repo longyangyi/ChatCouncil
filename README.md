@@ -1,5 +1,7 @@
 # ChatCouncil · AI评审团
 
+![ChatCouncil 主界面](docs/preview.png)
+
 ChatCouncil 让多个**网页端AI**回答同一个问题，指挥它们互相评价、各自整合，最终输出最优秀模型的整合稿。支持 ChatGPT、Gemini、元宝、智谱清言和 DeepSeek 五个平台。
 
 ## 安装步骤
