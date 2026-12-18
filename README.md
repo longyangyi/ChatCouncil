@@ -2,13 +2,13 @@
 
 ![ChatCouncil 主界面](docs/preview.png)
 
-ChatCouncil 让多个**网页端AI**回答同一个问题，指挥它们互相评价、各自整合，最终输出最优秀模型的整合稿。支持 ChatGPT、Gemini、元宝、智谱清言和 DeepSeek 五个平台。
+ChatCouncil 让多个**网页端AI**回答同一个问题，指挥它们互相评价、各自整合，最终输出最优秀模型的整合稿。
 
 ## 安装步骤
 
 1. 到右侧 [Release](https://github.com/longyangyi/ChatCouncil/releases) 页面，下载对应浏览器的插件
-2. Chrome 地址栏打开 `chrome://extensions`，Edge 地址栏打开 `edge://extensions`，开启右上角或左下角「开发者模式」。点「加载已解压的扩展程序」，选中解压后的文件夹，或者直接把插件拖进浏览器
-3. Firefox：地址栏打开 `about:debugging#/runtime/this-firefox`，点「临时载入附加组件」，选中解压目录里的 `manifest.json` 即可
+2. Chrome 地址栏打开 `chrome://extensions`，Edge 地址栏打开 `edge://extensions`，开启右上角或左下角「开发者模式」。点「加载已解压的扩展程序」再选中解压后的文件夹，或者直接把插件拖进浏览器
+3. Firefox：地址栏打开 `about:debugging#/runtime/this-firefox`，点「临时载入附加组件」，选中解压目录里的 `manifest.json` 
 
 
 ## 使用教程
