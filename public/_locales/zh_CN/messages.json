@@ -1,0 +1,8 @@
+{
+  "extension_name": {
+    "message": "AI评审团"
+  },
+  "extension_description": {
+    "message": "同时向多个 AI 提问，让它们在原对话中互评，再由优胜者整合答案。"
+  }
+}

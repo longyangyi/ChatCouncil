@@ -1,0 +1,8 @@
+{
+  "extension_name": {
+    "message": "AI评审团"
+  },
+  "extension_description": {
+    "message": "Pregunta a cinco IA a la vez. Evalúan sus respuestas entre sí y la mejor valorada redacta la síntesis."
+  }
+}

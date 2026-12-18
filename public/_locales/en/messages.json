@@ -1,0 +1,8 @@
+{
+  "extension_name": {
+    "message": "AI评审团"
+  },
+  "extension_description": {
+    "message": "Ask up to five AI sites at once. They review each other’s answers in the same chats, and the winner writes a final response."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "extension_name": {
+    "message": "AI评审团"
+  },
+  "extension_description": {
+    "message": "Frage bis zu fünf KIs gleichzeitig. Sie bewerten die Antworten gegenseitig. Die beste KI fasst sie im selben Chat zusammen."
+  }
+}

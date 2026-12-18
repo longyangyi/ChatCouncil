@@ -1,0 +1,564 @@
+/* 结果正文和评语使用同一滚动区。进度与停止操作固定在两端。 */
+.council-report {
+  --report-error: var(--ant-color-error-text, #b03f3d);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--rail);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.council-report :is(.report-pair, .council-wrap, .council-actions, .council-score) {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 0;
+}
+.council-report .council-wrap {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.council-report .council-phase {
+  flex: none;
+  padding: 13px 16px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.council-report .council-phase strong {
+  font-size: 15px;
+  font-weight: 640;
+}
+.council-report .council-phase span {
+  font-size: 12px;
+  color: var(--accent);
+}
+.report-progress {
+  display: flex;
+  gap: 4px;
+  margin-top: 10px;
+}
+.report-progress span {
+  height: 4px;
+  flex: 1;
+  background: var(--line);
+  border-radius: 3px;
+}
+.report-progress [data-stage="valid"] {
+  background: var(--accent);
+}
+.report-progress [data-stage="failed"] {
+  background: var(--report-error);
+}
+.report-progress span:not([data-stage="valid"], [data-stage="failed"], [data-stage="queued"]) {
+  background: color-mix(in srgb, var(--accent) 33%, var(--paper));
+}
+
+.council-report .council-scroll {
+  min-height: 0;
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.council-report .council-scroll > * + * {
+  margin-top: 10px;
+}
+.council-report .report-card {
+  background: var(--paper);
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.council-report :is(h4, h5) {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 620;
+  line-height: 1.5;
+  margin: 0;
+}
+.council-report h4 {
+  padding: 11px 12px 8px;
+}
+.council-report :is(small, .council-job, .report-total) {
+  color: var(--muted);
+  font-size: 12px;
+}
+.council-report :is(.report-platform, .report-job-state, .council-final strong) {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  min-width: 0;
+}
+.council-report .report-platform {
+  color: var(--ink);
+  font-weight: 520;
+  font-size: 13px;
+}
+.council-report .platform-logo {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  object-fit: contain;
+}
+.council-report .report-platform > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.council-report :is(.council-job, .report-matrix, .council-score) {
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.council-report summary {
+  cursor: pointer;
+  position: relative;
+  display: block;
+  padding: 10px 32px 10px 12px;
+  list-style: none;
+}
+.council-report summary::-webkit-details-marker {
+  display: none;
+}
+.council-report summary:hover {
+  background: var(--rail);
+}
+.council-report details > summary::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 14px;
+  top: 16px;
+  width: 6px;
+  height: 6px;
+  border-bottom: 1.5px solid var(--muted);
+  border-right: 1.5px solid var(--muted);
+  transform: rotate(45deg);
+}
+.council-report details[open] > summary::after {
+  top: 19px;
+  transform: rotate(225deg);
+}
+.council-report .report-job-state {
+  flex: none;
+  gap: 5px;
+}
+.council-report .council-job[data-stage="valid"] .report-job-state {
+  color: var(--accent);
+}
+.council-report .council-job[data-stage="failed"] .report-job-state,
+.council-report .council-failure,
+.council-report .council-error {
+  color: var(--report-error);
+}
+.council-report .council-failure {
+  display: block;
+  margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+}
+.report-job-detail {
+  padding: 0 12px 12px;
+}
+.report-job-detail ol {
+  margin: 10px 0;
+  padding-inline-start: 20px;
+}
+.report-job-detail li::marker {
+  color: var(--accent);
+}
+.report-job-detail li + li {
+  margin-top: 8px;
+}
+.report-job-detail b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.report-job-detail p {
+  margin: 2px 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.council-report .council-material {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.council-report .council-material h5 {
+  margin: 8px 0;
+}
+.council-report .council-material textarea {
+  margin: 8px 0;
+}
+.council-report .council-material summary {
+  padding-inline-start: 0;
+}
+.council-report .report-materials details details {
+  margin: 0 10px;
+}
+.council-report .report-materials > details > pre {
+  margin: 0 12px 10px;
+}
+.council-report pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 10px;
+  border-radius: 7px;
+  background: var(--rail);
+  color: var(--ink);
+  font: inherit;
+  max-height: 220px;
+  overflow: auto;
+  margin: 4px 0;
+}
+.council-report :is(.council-final, .council-decision, .council-manual) {
+  padding: 12px;
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 24%, var(--paper));
+}
+.council-report :is(.council-decision, .council-manual) .council-wrap {
+  margin-top: 10px;
+}
+.council-report .council-final pre {
+  max-height: none;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 12px 0;
+  padding: 0;
+  background: transparent;
+}
+.council-report .council-final .ant-btn-link {
+  padding-inline: 0;
+  color: var(--accent);
+}
+.council-report .council-score {
+  padding: 8px 12px;
+  justify-content: flex-start;
+}
+.council-report .report-total {
+  margin-inline-start: auto;
+  flex: none;
+}
+.council-report .report-total strong {
+  font-size: 14px;
+  color: var(--ink);
+}
+.report-place {
+  width: 15px;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 550;
+}
+.council-report .council-score:first-of-type .report-place {
+  color: var(--accent);
+}
+.report-matrix > div {
+  overflow: auto;
+  padding: 0 12px 12px;
+}
+.report-matrix table {
+  width: 100%;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.report-matrix :is(td, th) {
+  text-align: center;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+.report-matrix th {
+  background: var(--rail);
+  color: var(--muted);
+  font-weight: 520;
+}
+.council-report .council-actions {
+  flex: none;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+.council-report .council-actions > * {
+  margin: 0;
+}
+.council-report .ant-btn-primary {
+  background: #11695e;
+  color: white;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.council-report .confirm-wrap {
+  width: 100%;
+  flex: 1 0 100%;
+}
+.council-report .confirm-final {
+  height: 38px;
+  font-weight: 600;
+}
+.council-report .council-material .ant-input {
+  margin: 6px 0;
+}
+.council-actions .ant-btn {
+  flex-shrink: 1;
+}
+.council-job[data-stage="failed"] .report-job-state {
+  font-weight: 550;
+}
+@media (max-width: 699px) {
+  .council-report .council-actions {
+    padding: 6px 10px;
+    gap: 5px;
+  }
+  .council-report .confirm-wrap {
+    flex: 1;
+  }
+  .council-report .ant-btn-dangerous {
+    width: auto;
+  }
+}
+
+/* 初答与各站的时限始终在对应操作旁显示。窄屏不隐藏切换模式和超时入口。 */
+.review-desk > header {
+  padding: 0 12px;
+  gap: 6px;
+}
+.review-desk > header h2 {
+  margin: 0 0 0 2px;
+  font-size: 15px;
+}
+.review-desk .auto-review,
+.timeout-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  font-weight: 560;
+  border-radius: 8px;
+}
+.review-desk .auto-review[aria-pressed="false"] {
+  color: var(--accent);
+  border: 1px solid var(--line);
+  background: var(--rail);
+}
+.timeout-trigger {
+  color: var(--ink);
+}
+.timeout-trigger:hover,
+.timeout-trigger[aria-expanded="true"] {
+  background: var(--hover);
+}
+.review-desk .phase-track {
+  padding: 11px 12px;
+  gap: 3px;
+  font-size: 12px;
+}
+.phase-track > span {
+  gap: 4px;
+}
+.phase-track b {
+  width: 17px;
+  height: 17px;
+}
+.timeout-menu {
+  color: var(--ink);
+  width: min(268px, calc(100vw - 54px));
+  font-size: 13px;
+  display: grid;
+  gap: 9px;
+}
+.timeout-menu label,
+.time-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.time-title {
+  padding: 4px 0 8px;
+  border-bottom: 1px solid var(--line);
+}
+.time-title:last-child {
+  padding: 9px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.time-title small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.timeout-menu input {
+  border: 1px solid var(--line);
+  padding: 5px 7px;
+  background: var(--rail);
+  color: var(--ink);
+  border-radius: 7px;
+  width: 77px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.timeout-menu input:invalid {
+  border-color: var(--error);
+}
+.timeout-menu input:focus {
+  outline: 1px solid var(--accent);
+}
+.timeout-menu > small {
+  color: var(--error);
+}
+.job-clock {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.council-report .report-job-state {
+  gap: 5px;
+}
+.council-report .report-job-state .countdown {
+  font-weight: 550;
+}
+.fix-options {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 0 12px 10px;
+}
+.fix-options .ant-btn {
+  font-size: 12px;
+  padding-inline: 7px;
+}
+.report-job-detail .import-reply p,
+.manual-steps p {
+  font-size: 12px;
+  color: var(--ink);
+  margin-top: 9px;
+}
+.import-reply textarea {
+  resize: vertical;
+  margin-bottom: 9px;
+  font-size: 13px;
+}
+.council-report .report-job-detail .council-error {
+  color: var(--error);
+  font-size: 12px;
+}
+.council-report .job-entry {
+  background: var(--paper);
+}
+.manual-steps {
+  padding-bottom: 4px;
+}
+.council-report .council-actions {
+  padding: 12px;
+  gap: 8px;
+}
+.council-actions .ant-btn {
+  font-size: 13px;
+}
+.council-actions > .ant-btn:not(.ant-btn-block) {
+  flex: 1;
+  padding-inline: 7px;
+}
+@media (max-width: 699px) {
+  .council-report .council-actions {
+    padding: 6px 10px;
+  }
+  .council-actions > .ant-btn:not(.ant-btn-block) {
+    flex: 0 0 auto;
+  }
+}
+.queue-heading {
+  gap: 8px;
+  justify-content: flex-start;
+}
+.reread-answers {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 550;
+  border-radius: 6px;
+  padding: 5px 6px;
+}
+.reread-answers:hover {
+  background: var(--hover);
+}
+
+/* 顶栏主题开关与站点页面分离，日夜主题共用同一套工作区色板。 */
+.theme-toggle {
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:30px;height:30px;border-radius:8px;color:var(--ink);font-size:16px;
+}
+.theme-toggle:hover{background:var(--hover);color:var(--accent)}
+:root[data-theme=light] .pane-content iframe{color-scheme:light}
+:root[data-theme=dark] .pane-content iframe{color-scheme:dark}
+:root[data-theme=dark] .council-report{--report-error:var(--error)}
+:root[data-theme=dark] .council-report .ant-btn-primary{background:#167465;}
+:root[data-theme=dark] .timeout-menu .ant-btn-primary{background:#167465;color:white}
+.upload-options{
+  margin:0 11px 12px;padding:9px 10px;
+  background:var(--rail);border:1px solid var(--line);border-radius:10px;
+  container-type:inline-size;
+}
+.upload-note{font-size:12px;line-height:1.55;color:var(--ink);margin:0 0 9px}
+.upload-method{
+  display:grid;grid-template-columns:minmax(52px,auto) minmax(0,1fr);gap:9px;align-items:start;
+}
+.upload-method b{font-size:12px;font-weight:570;line-height:26px;color:var(--ink)}
+.upload-method+.upload-method{margin-top:9px;border-top:1px solid var(--line);padding:9px 0 0}
+.upload-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.upload-buttons .watch-manual{grid-column:1/-1;color:var(--accent);border-color:var(--line)}
+.upload-method .ant-btn{font-size:12px;height:27px;padding-inline:5px;gap:4px}
+.council-report .import-reply .council-wrap{display:flex;justify-content:flex-end;gap:7px}
+.council-report .import-reply .council-wrap button{padding-inline:12px}
+@container (width < 247px){.upload-buttons .anticon{display:none}}
+@media(max-width:1100px){.review-desk>header{gap:4px;padding:0 9px}.review-desk>header h2{font-size:14px}.review-desk .timeout-trigger{padding-inline:5px}}
+
+#council-question {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  margin: 3px 0 12px;
+  line-height: 1.6;
+}
+.council-report .council-scroll {
+  overflow-anchor: none;
+  container-type: size;
+}
+.council-scroll[data-current="council-standings"] > .council-standings,
+.council-scroll[data-current="writer-list"] > .writer-list,
+.council-scroll > .council-final {
+  min-height: 100cqh;
+}
+
+.queue-heading > .ant-btn { margin-left: auto; }
+#council-question.collapsed { max-height: 4.8em; overflow: hidden; }
+.question-toggle { display: block; margin: -6px 0 10px auto; color: var(--accent); }
+.council-report .fix-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.fix-options .job-note { width: 100%; margin: 0; font-size: 12px; }
+
+.fix-options .manual-output {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  resize: vertical;
+  background: var(--rail);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font: inherit;
+  line-height: 1.5;
+}
+.fix-options .submit-output { margin-left: auto; }

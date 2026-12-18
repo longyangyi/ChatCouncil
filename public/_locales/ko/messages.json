@@ -1,0 +1,8 @@
+{
+  "extension_name": {
+    "message": "AI评审团"
+  },
+  "extension_description": {
+    "message": "최대 5개 AI에 동시에 질문하세요. 각 AI가 기존 대화에서 서로의 답변을 평가하고 가장 높은 점수를 받은 AI가 최종 답변을 작성합니다."
+  }
+}

@@ -1,0 +1,173 @@
+/* 底栏控件按可用宽度折叠为图标，两个弹出菜单仍保留完整名称。 */
+.bar-controls .picker-trigger.ant-btn {
+  flex: none;
+  display: inline-flex;
+  width: auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 37px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 10px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+  box-shadow: none;
+}
+.bar-controls .picker-trigger.ant-btn .anticon {
+  font-size: 16px;
+  color: var(--muted);
+}
+.bar-controls .picker-trigger.ant-btn:hover {
+  background: var(--hover);
+}
+.bar-controls .picker-trigger.ant-btn[aria-expanded="true"] {
+  color: var(--accent);
+  background: var(--tint);
+}
+.bar-controls .picker-trigger.ant-btn[aria-expanded="true"] .anticon {
+  color: inherit;
+}
+@container controls (width < 900px) {
+  .bar-controls .picker-trigger.ant-btn {
+    width: 34px;
+    padding-inline: 0;
+    gap: 0;
+  }
+  .bar-controls .picker-trigger .picker-label {
+    display: none;
+  }
+}
+
+.conversation-picker {
+  width: min(255px, calc(100vw - 52px));
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: var(--ink);
+}
+.conversation-picker .workspace-new-chat {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  border-radius: 9px;
+  background: #11695e;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 550;
+}
+.conversation-picker .workspace-new-chat:hover:enabled {
+  background: #07534b;
+}
+.conversation-picker ul {
+  list-style: none;
+  padding: 2px;
+  margin: 0 -2px;
+  max-height: min(360px, 52dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.conversation-picker .workspace-item {
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--ink);
+  gap: 3px;
+}
+.conversation-picker .workspace-item + .workspace-item {
+  margin-top: 3px;
+}
+.conversation-picker .workspace-item:is(:hover, :focus-within, [data-open="true"]) {
+  background: var(--hover);
+}
+.conversation-picker .workspace-item.is-selected {
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 550;
+}
+.conversation-picker .workspace-select {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 9px;
+  height: 36px;
+  padding-inline-start: 10px;
+  border-radius: inherit;
+}
+.conversation-picker .workspace-select .anticon {
+  font-size: 15px;
+  flex: none;
+  color: var(--muted);
+}
+.conversation-picker .is-selected .workspace-select .anticon {
+  color: inherit;
+}
+.conversation-picker .workspace-select span:last-child {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.conversation-picker .workspace-item-actions {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 27px;
+  height: 27px;
+  margin-inline-end: 5px;
+  color: var(--muted);
+  border-radius: 7px;
+  font-size: 17px;
+}
+.conversation-picker .workspace-item-actions:is(:hover, [aria-expanded="true"]) {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--ink);
+}
+.site-picker {
+  width: min(204px, calc(100vw - 52px));
+  color: var(--ink);
+  display: grid;
+  gap: 3px;
+}
+.site-picker button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  border-radius: 8px;
+  padding: 9px 10px;
+  color: inherit;
+}
+.site-picker button .platform-logo {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+.site-picker button > .anticon:last-child {
+  margin-inline-start: auto;
+  color: var(--accent);
+}
+.site-picker button:hover:enabled {
+  background: var(--tint);
+}
+.sidebar-delete-confirm {
+  overflow-wrap: anywhere;
+}
+.sidebar-delete-confirm p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+.sidebar-name-error {
+  margin-block-start: 8px;
+  color: var(--error);
+  font-size: 13px;
+}

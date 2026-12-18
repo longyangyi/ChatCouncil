@@ -1,0 +1,8 @@
+{
+  "extension_name": {
+    "message": "AI评审团"
+  },
+  "extension_description": {
+    "message": "最大5つのAIに同時に質問できます。元のチャットで回答を相互評価し、最も評価の高いAIが最終回答をまとめます。"
+  }
+}

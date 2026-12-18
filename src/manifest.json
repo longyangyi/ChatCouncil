@@ -1,0 +1,72 @@
+{
+  "name": "__MSG_extension_name__",
+  "description": "__MSG_extension_description__",
+  "version": "3.4.3",
+  "manifest_version": 3,
+  "default_locale": "en",
+  "icons": {
+    "16": "img/logo-16.png",
+    "32": "img/logo-32.png",
+    "48": "img/logo-48.png",
+    "128": "img/logo-128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "img/logo-16.png",
+      "32": "img/logo-32.png",
+      "48": "img/logo-48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://gemini.google.com/*",
+        "https://yuanbao.tencent.com/*",
+        "https://chatglm.cn/*",
+        "https://chat.deepseek.com/*"
+      ],
+      "resources": [
+        "content/main-world.js",
+        "content/page-agent.js"
+      ],
+      "use_dynamic_url": false
+    },
+    {
+      "matches": [
+        "https://auth.openai.com/*",
+        "https://auth0.openai.com/*",
+        "https://accounts.google.com/*",
+        "https://appleid.apple.com/*",
+        "https://login.microsoftonline.com/*",
+        "https://login.live.com/*"
+      ],
+      "resources": [
+        "content/login-page.js"
+      ],
+      "use_dynamic_url": false
+    }
+  ],
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://gemini.google.com/*",
+    "https://yuanbao.tencent.com/*",
+    "https://chatglm.cn/*",
+    "https://chat.deepseek.com/*",
+    "https://auth.openai.com/*",
+    "https://auth0.openai.com/*",
+    "https://accounts.google.com/*",
+    "https://appleid.apple.com/*",
+    "https://login.microsoftonline.com/*",
+    "https://login.live.com/*"
+  ]
+}
